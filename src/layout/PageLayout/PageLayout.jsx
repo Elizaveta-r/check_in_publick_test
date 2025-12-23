@@ -11,6 +11,8 @@ import { getDepartmentsList } from "../../utils/api/actions/departments";
 import { getPositionsList } from "../../utils/api/actions/positions";
 import { selectIsLoggedIn } from "../../store/slices/userSlice";
 import AppTours from "../../tour/new/AppTours";
+import Snowfall from "react-snowfall";
+
 // import { HPModal } from "../../modules/HPModal/HPModal";
 
 export const PageLayout = ({ children }) => {
@@ -111,6 +113,7 @@ export const PageLayout = ({ children }) => {
 
   return (
     <BaseLayout>
+      <Snowfall snowflakeCount={300} color="#06B5D46A" />
       <Header />
       {/* <HPModal
         isOpen={visibleHPModal}
