@@ -1,0 +1,388 @@
+@use "../../styles/variables" as v;
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.2s ease-out;
+}
+
+.modal {
+  position: relative;
+  width: 100%;
+  max-width: 32rem;
+  background: v.$color_white;
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+.colorStripe {
+  height: 8px;
+  width: 100%;
+}
+
+.closeButton {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  padding: 0.5rem;
+  border-radius: 50%;
+  background: v.$color-bg-light;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover:not(:disabled) {
+    background: v.$color-disabled;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  svg {
+    color: v.$color-text-secondary;
+  }
+}
+
+.content {
+  padding: 2rem;
+
+  @media (max-width: 450px) {
+    padding: 1.5rem;
+  }
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.iconWrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: linear-gradient(
+    135deg,
+    v.$color-green-50 0%,
+    rgba(6, 182, 212, 0.1) 100%
+  );
+  margin-bottom: 1rem;
+
+  svg {
+    color: v.$color-green-500;
+  }
+}
+
+.title {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: v.$color-text-dark;
+  margin: 0 0 0.5rem 0;
+  letter-spacing: -0.02em;
+
+  @media (max-width: 450px) {
+    font-size: 1.5rem;
+  }
+}
+
+.subtitle {
+  color: v.$color-text-light;
+  margin: 0;
+
+  .tariffName {
+    font-weight: 600;
+    color: v.$color-text-dark;
+  }
+}
+
+.tariffCard {
+  background: linear-gradient(
+    135deg,
+    v.$color-bg-light 0%,
+    v.$color_white 100%
+  );
+  border-radius: 16px;
+  padding: 1.5rem;
+  border: 2px solid v.$color-border;
+  margin-bottom: 1.5rem;
+}
+
+.tariffHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+  gap: 1rem;
+
+  @media (max-width: 450px) {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}
+
+.tariffInfo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-width: 0;
+}
+
+.tariffTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: v.$color-text-dark;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin: 0 0 0.25rem 0;
+}
+
+.popularBadge {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: v.$color-primary-dark;
+  background: v.$color-lime-50;
+  border-radius: 8px;
+}
+
+.tariffDescription {
+  font-size: 0.875rem;
+  color: v.$color-text-light;
+  margin: 0;
+}
+
+.priceBlock {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+
+  @media (max-width: 450px) {
+    text-align: left;
+  }
+}
+
+.price {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: v.$color-text-dark;
+  line-height: 1;
+
+  @media (max-width: 450px) {
+    font-size: 1.5rem;
+  }
+}
+
+.period {
+  font-size: 0.875rem;
+  color: v.$color-text-light;
+  margin-top: 0.25rem;
+}
+
+.features {
+  padding-top: 1rem;
+  border-top: 1px solid v.$color-border;
+}
+
+.feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.featureIcon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+
+  &.included {
+    background: v.$color-lime-50;
+
+    svg {
+      color: v.$color-status-done;
+    }
+  }
+
+  &.excluded {
+    background: v.$color-disabled;
+
+    svg {
+      color: v.$color-light-gray;
+    }
+  }
+}
+
+.featureText {
+  font-size: 0.875rem;
+  line-height: 1.5;
+
+  &.included {
+    color: v.$color-text-secondary;
+  }
+
+  &.excluded {
+    color: v.$color-text-light;
+  }
+}
+
+.employeesFeature {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid v.$color-border;
+
+  .featureIcon {
+    background: rgba(6, 182, 212, 0.1);
+
+    svg {
+      color: v.$color-accent-end;
+    }
+  }
+
+  .featureText {
+    font-weight: 600;
+    color: v.$color-text-secondary;
+  }
+}
+
+.paymentInfo {
+  background: linear-gradient(
+    135deg,
+    rgba(59, 130, 246, 0.05) 0%,
+    rgba(96, 165, 250, 0.05) 100%
+  );
+  border-radius: 12px;
+  padding: 1rem;
+  border: 1px solid rgba(59, 130, 246, 0.1);
+  margin-bottom: 1.5rem;
+}
+
+.paymentText {
+  font-size: 0.88rem;
+  text-align: left;
+  color: #1e40af;
+  margin: 0;
+  line-height: 1.6;
+
+  strong {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+}
+
+.actions {
+  display: flex;
+  gap: 0.75rem;
+
+  @media (max-width: 450px) {
+    flex-direction: column-reverse;
+  }
+}
+
+.button {
+  flex: 1;
+  padding: 0.875rem 1.5rem;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.cancelButton {
+  color: v.$color-text-secondary;
+  background: v.$color-bg-light;
+
+  &:hover:not(:disabled) {
+    background: v.$color-disabled;
+  }
+}
+
+.confirmButton {
+  color: v.$color_white;
+  background: v.$gradient-primary;
+  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+
+  &:hover:not(:disabled) {
+    box-shadow: 0 6px 16px rgba(34, 197, 94, 0.4);
+    transform: translateY(-1px);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: v.$color_white;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
